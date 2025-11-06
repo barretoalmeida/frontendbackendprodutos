@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Produtos</title>
+
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        h1{
+            font-family: 'tahoma';
+            font-size: 30pt;
+            text-align: center;
+
+        }
+        table{
+            width: 90vw;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        th{
+            background-color: rgba(111, 37, 145, 0.548);
+            color: rgb white;
+            font-family: 'tahoma';
+            padding: 10px;
+        }
+        td{
+            font-family: 'tahoma';
+            font-size: 11pt;
+            padding: 10px;
+        }
+        tr{
+            transition: ease 1s;
+        }
+        tr:hover{
+            background-color: rgb(86, 245, 245);
+        }
+        td img{
+            width: 15px;
+            height: 15px;
+            margin-left: 60px;
+        }
+        td:nth-child(5){
+            display: flex;
+            justify-content: space-around;
+            align-content:center;
+        }
+        h3:nth-child(2){
+            font-family: 'Lucida Sans';
+            font-size: 20pt;
+            margin-top: 80px;
+            text-align: center;
+            border-bottom: 1px solid rgb(166, 75, 250);
+            
+        }
+        from{
+            width: 70vw;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 30px;
+            background-color: rgba(183, 115, 238, 0.521);
+            margin-top: 10px;
+        }
+        input, 
+        select{
+            padding: 10px;
+            font-size: 12pt;
+            width: 23%;
+        }
+        input[type=submit]{
+            background-color: rgb(192, 92, 250);
+            color: rgb(0, 0, 0);
+            border: 0;
+            transition: ease 0.5s;
+            margin-top: 30px;
+        }
+        input[type=submit]:hover{
+            background-color: rgba(43, 2, 70, 0.699);
+            color: rgb(255, 255, 255);
+            cursor: pointer;
+            border-radius: 10px;
+            transform: scale(1.2);
+        }
+        h3:nth-child(4){
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgb(56, 0, 187);
+            font-family: 'tahoma';
+            font-size: 20pt;
+            
+        }
+    </style>
+</head>
+<body>
+    <h1>Gerenciar Produtos</h1>
+
+    <h3>Cadastrar Produtos</h3>
+    <form action="/adicionar" method="post">
+        <input type="text" name="nome" placeholder="Nome do Produto">
+        <select name="tipo" id="">
+            <option value="Selecione">Selecione um tipo</option>
+            <option value="Alimento">Alimento</option>
+            <option value="Bebidas">Bebidas</option>
+            <option value="Limpeza">Limpeza</option>
+            <option value="Beleza">Beleza</option>
+        </select>
+        <input type="number" name="preco" placeholder="Preço" step="0.01" min="0.0" max="500.00" value="0.0">
+        <input type="submit" value="Gravar">
+    
+    </form>
+    <h3>Produtos cadastrados</h3>
+
+    <table>
+        <tr>
+            <th>Id</th>
+            <th>Nome do produto</th>
+            <th>Tipo</th>
+            <th>Preço</th>
+            <th>Editar | Apagar</th>
+        </tr>
+        {% for p in produtos %}
+        <tr>
+            <td>{{p.id}}</td>
+            <td>{{p.nome}}</td>
+            <td>{{p.tipo}}</td>
+            <td>{{p.preco}}</td>
+            <td>
+                <a href="/editar/{{p.id}}">
+                    <img src={{url_for('static',filename='edit.png')}}>
+                    editar
+                </a>
+                 
+                <a href="/apagar/{{p.id}}">
+                    <img src={{url_for('static',filename='delete.png')}}>
+                    apagar
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
